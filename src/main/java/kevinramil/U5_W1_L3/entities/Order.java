@@ -1,6 +1,8 @@
 package kevinramil.U5_W1_L3.entities;
 
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -8,13 +10,15 @@ import java.util.List;
 import java.util.Random;
 
 @NoArgsConstructor
+@Setter
+@Getter
 public class Order {
     private int numeroOrdine;
     private State state;
     private int numCoperti;
     private LocalTime oraAcquisizione;
-    private List<Item> orderedProducts;
     private Table table;
+    private List<Item> orderedProducts = new ArrayList<>();
 
     public Order(int numCoperti, Table table) {
         Random rndm = new Random();
